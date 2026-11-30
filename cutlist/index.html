@@ -69,6 +69,12 @@ details summary::-webkit-details-marker{display:none}
 footer{font-size:14px;color:var(--mute);margin-top:30px}
 @media(max-width:520px){.partgrid{grid-template-columns:1fr 1fr 58px 34px 34px}.partgrid .lab{grid-column:1/-1}.partgrid .h.lab{display:none}h1{font-size:24px}}
 @media print{nav,.card.inputs,.actions,footer,.promo{display:none}body{background:#fff}}
+
+/* questions */
+.faq details{border-top:1px solid rgba(127,140,160,.35);padding:12px 0}
+.faq details:last-of-type{border-bottom:1px solid rgba(127,140,160,.35)}
+.faq details summary{cursor:pointer;font-weight:600;background:none;color:inherit;padding:0;margin:0;border-radius:0;list-style:revert}
+.faq details p{margin:8px 0 0}
 </style>
 <style>
 /* Shell restyle only. The tool's own classes and ids are untouched. */
@@ -104,6 +110,7 @@ footer{border-top:1px solid var(--line);padding-top:22px}
 @media print{.topbar,.shellhero svg{display:none}.shellhero{display:block;padding:0}body{background:#fff}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cut List Optimizer","url":"https://notchwork.demetio.app/cutlist/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Free cut list optimizer for plywood and sheet goods. Labeled layout, waste percentage and cut order. Runs in the browser.","publisher":{"@type":"Organization","name":"Notchwork"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json" id="seo-ld">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this cut list optimizer free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This page lays out up to 20 part rows on one sheet size, with labels, sizes and the cut order. There is no account, and nothing is uploaded: it runs in your browser."}}, {"@type": "Question", "name": "Does it work in inches and fractions?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type sizes like 23 5/8, or switch to metric. Saw kerf and edge trim are part of the layout."}}, {"@type": "Question", "name": "Does it keep the grain direction?", "acceptedAnswer": {"@type": "Answer", "text": "Sheet width runs along the grain. A part with Rot unchecked keeps its width along the grain; a part with Rot checked may be turned to fit better."}}, {"@type": "Question", "name": "What kind of cuts does it plan?", "acceptedAnswer": {"@type": "Answer", "text": "Guillotine cuts: every cut runs edge to edge, as on a table saw or panel saw. Check the plan before you cut expensive material."}}, {"@type": "Question", "name": "Can I paste or import a parts list?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste one part per line or import a CSV file. Commas, semicolons or tabs work, with an optional header row."}}, {"@type": "Question", "name": "Is there a cut list app for Android?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Cut List: Sheet Cut Optimizer uses the same layout engine as this page and works offline, with a keypad made for fractions. Pro, a one-time purchase, adds unlimited parts, several sheet sizes, saved projects and a PDF with part labels and sizes."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notchwork", "item": "https://notchwork.demetio.app/"}, {"@type": "ListItem", "position": 2, "name": "Cut list optimizer", "item": "https://notchwork.demetio.app/cutlist/"}]}]}</script>
 </head><body><div class="wrap">
 <div class="topbar"><a href="../"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="#211f1c"/><path d="M9 9h6.5l1.5 5 1.5-5H25v16h-5.5V17.5L17 24l-2.5-6.5V25H9z" fill="#f6f2e9"/></svg>Notchwork</a><span class="sp"></span><span class="here">Cut List</span><a class="lang" href="ja/" hreflang="ja" lang="ja">日本語</a><a class="lang" href="es/" hreflang="es" lang="es">Español</a><a class="lang" href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a></div>
 <div class="shellhero"><div>
@@ -188,6 +195,16 @@ footer{border-top:1px solid var(--line);padding-top:22px}
 <section style="margin-top:26px">
   <h2>How the layout is made</h2>
   <p>The layout uses a guillotine method: every cut runs edge to edge, as on a table saw or panel saw. The page runs the same packer under many sort orders, fit rules and split rules and keeps the result that leaves the least unplaced area, then the fewest sheet area, sheets and cuts. Check the plan before you cut expensive material. New to cut lists? Read <a href="guide/">how to make a cut list for plywood</a>, with worked examples.</p>
+</section>
+
+<section class="faq" style="margin-top:26px">
+  <h2>Questions</h2>
+<details><summary>Is this cut list optimizer free?</summary><p>Yes. This page lays out up to 20 part rows on one sheet size, with labels, sizes and the cut order. There is no account, and nothing is uploaded: it runs in your browser.</p></details>
+<details><summary>Does it work in inches and fractions?</summary><p>Yes. Type sizes like 23 5/8, or switch to metric. Saw kerf and edge trim are part of the layout.</p></details>
+<details><summary>Does it keep the grain direction?</summary><p>Sheet width runs along the grain. A part with Rot unchecked keeps its width along the grain; a part with Rot checked may be turned to fit better.</p></details>
+<details><summary>What kind of cuts does it plan?</summary><p>Guillotine cuts: every cut runs edge to edge, as on a table saw or panel saw. Check the plan before you cut expensive material.</p></details>
+<details><summary>Can I paste or import a parts list?</summary><p>Yes. Paste one part per line or import a CSV file. Commas, semicolons or tabs work, with an optional header row.</p></details>
+<details><summary>Is there a cut list app for Android?</summary><p>Yes. Cut List: Sheet Cut Optimizer uses the same layout engine as this page and works offline, with a keypad made for fractions. Pro, a one-time purchase, adds unlimited parts, several sheet sizes, saved projects and a PDF with part labels and sizes.</p></details>
 </section>
 
 <footer><p><a href="privacy/">Privacy policy</a> &nbsp; Contact: <a href="mailto:notchwork@demetio.com">notchwork@demetio.com</a><br>No ads, no account, no tracking. Your list is kept only in this browser so a reload does not lose it.</p></footer>

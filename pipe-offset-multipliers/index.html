@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pipe Offset Multipliers: 45, 22.5, 60 and 30 degree chart with formulas</title>
+<meta name="description" content="Pipe offset multiplier chart for 60, 45, 30, 22.5, 11.25, 10 and 5.625 degree fittings: travel (1.414 at 45), set-back and shrink, with the formulas and worked examples for simple and rolling offsets.">
+<link rel="canonical" href="https://notchwork.demetio.app/pipe-offset-multipliers/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Notchwork">
+<meta property="og:title" content="Pipe Offset Multipliers: 45, 22.5, 60 and 30 degree chart with formulas">
+<meta property="og:description" content="Travel, set-back and shrink multipliers for every common fitting angle, with the formulas and worked examples.">
+<meta property="og:url" content="https://notchwork.demetio.app/pipe-offset-multipliers/">
+<meta name="theme-color" content="#f2b705">
+<link rel="icon" href="../polaralign/img/icon.png">
+<style>
+:root{--bg:#fbfaf6;--card:#fff;--ink:#1c1b19;--mute:#5d5a52;--line:#d9d4c6;--tape:#f2b705;--tape-d:#8a6600;--ok:#1f7a46;--ok-bg:#dff1e5;--bad:#b3261e;--bad-bg:#f9dedb;--warn:#8a5a00;--warn-bg:#fbefd0;--wood:#e8d3a6;--wood-d:#6b4a1c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif}
+.stripe{height:10px;background:repeating-linear-gradient(90deg,var(--tape) 0 28px,#1c1b19 28px 31px,var(--tape) 31px 59px)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 56px}
+nav{font-size:14px;padding:14px 0 6px;color:var(--mute)}
+a{color:#0d5c8a}
+h1{font-size:30px;line-height:1.15;margin:6px 0 8px;letter-spacing:-.01em}
+h2{font-size:20px;margin:30px 0 10px}
+h3{font-size:16px;margin:0 0 6px}
+.lead{margin:0 0 18px;color:var(--mute);max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+.grid{display:grid;gap:12px 14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+label,.lab{font-size:13px;font-weight:600;color:var(--ink);display:block;margin-bottom:3px}
+.hint{font-size:12px;color:var(--mute);margin:3px 0 0;font-weight:400}
+input[type=text],select{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid #b9b3a2;border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--tape);outline-offset:1px}
+input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.err{color:var(--bad);font-size:13px;margin:3px 0 0}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600;margin:0}
+.chk input{width:20px;height:20px;accent-color:#1c1b19}
+.sub{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.verdict{display:flex;gap:12px;align-items:center;border-radius:10px;padding:12px 16px;margin:0 0 14px;font-weight:700;font-size:18px}
+.verdict small{display:block;font-weight:400;font-size:14px}
+.verdict.pass{background:var(--ok-bg);color:#14522f}
+.verdict.fail{background:var(--bad-bg);color:#7e1a14}
+.verdict.err{background:var(--warn-bg);color:var(--warn)}
+.big{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 14px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.big b{display:block;font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.big span{font-size:12px;color:var(--mute)}
+.big .hot{background:#fff4c9;border-color:var(--tape)}
+ul.checks{list-style:none;margin:0;padding:0}
+ul.checks li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:8px 0;border-top:1px solid #eee9dc;font-size:15px}
+ul.checks li:first-child{border-top:0}
+.tag{font-size:12px;font-weight:700;text-align:center;border-radius:5px;padding:2px 0;align-self:start;margin-top:2px}
+.tag.pass{background:var(--ok-bg);color:#14522f}.tag.fail{background:var(--bad-bg);color:#7e1a14}.tag.warn{background:var(--warn-bg);color:var(--warn)}
+ul.checks b{display:block}
+ul.checks span{color:var(--mute);font-size:14px}
+.draw{width:100%;line-height:0;background:#fff;border:1px solid var(--line);border-radius:8px}
+.draw svg{width:100%;height:auto;max-height:640px}
+svg text{font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;text-align:left;border-bottom:1px solid #eee9dc}
+th{font-size:12px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+button{font:inherit;font-weight:600;border:1px solid #1c1b19;background:#1c1b19;color:#fff;border-radius:7px;padding:9px 16px;cursor:pointer}
+button.alt{background:#fff;color:#1c1b19}
+.note{font-size:13px;color:var(--mute)}
+.prose p,.prose li{max-width:68ch}
+.prose table td:first-child{font-weight:600;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:10px 0}
+details summary{cursor:pointer;font-weight:600}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.card table{width:100%;border-collapse:collapse}.card td,.card th{padding:6px 8px;border-bottom:1px solid var(--line)}
+.card{overflow-x:auto}
+footer{font-size:14px;color:var(--mute);margin-top:34px}
+@media(max-width:520px){h1{font-size:25px}ul.checks li{grid-template-columns:54px 1fr}}
+@media print{.stripe,nav,.noprint,.prose,footer,form,details{display:none!important}body{background:#fff}.card,.big div{border-color:#999}}
+.dec{font-size:13px;font-weight:400;color:var(--mute)}
+table.mult td,table.mult th{text-align:right} table.mult td:first-child,table.mult th:first-child{text-align:left}
+.faq details,details{border-top:1px solid var(--line);padding:10px 0} summary{cursor:pointer;font-weight:600}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pipe Offset Multipliers: 45, 22.5, 60 and 30 degree chart with formulas","description":"Pipe offset multiplier chart for 60, 45, 30, 22.5, 11.25, 10 and 5.625 degree fittings: travel (1.414 at 45), set-back and shrink, with the formulas and worked examples for simple and rolling offsets.","url":"https://notchwork.demetio.app/pipe-offset-multipliers/","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"Notchwork","url":"https://notchwork.demetio.app/"},"publisher":{"@type":"Organization","name":"Notchwork"}}</script>
+<script type="application/ld+json" id="seo-ld">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the 45 degree offset multiplier?", "acceptedAnswer": {"@type": "Answer", "text": "1.414. Multiply the offset by 1.414 to get the travel, the center-to-center length of the diagonal pipe. At 45 degrees the set-back, or run, equals the offset, so its multiplier is 1.000."}}, {"@type": "Question", "name": "Where do the multipliers come from?", "acceptedAnswer": {"@type": "Answer", "text": "Travel multiplier is 1 divided by the sine of the fitting angle. Set-back multiplier is 1 divided by the tangent. At 45 degrees the sine is 0.7071, and 1 divided by 0.7071 is 1.414, the square root of 2."}}, {"@type": "Question", "name": "What is the 22.5 degree offset multiplier?", "acceptedAnswer": {"@type": "Answer", "text": "2.613 for travel and 2.414 for set-back. A 22.5 degree offset needs more travel than a 45, but the bend is gentler."}}, {"@type": "Question", "name": "How do I use a multiplier on a rolling offset?", "acceptedAnswer": {"@type": "Answer", "text": "Turn rise and roll into one true offset first: the square root of rise squared plus roll squared. Then multiply the true offset by the travel multiplier. Rise 16 and roll 12 give a true offset of 20.00, so with 45 degree fittings the travel is 28.28."}}, {"@type": "Question", "name": "Do the multipliers include fitting take-out?", "acceptedAnswer": {"@type": "Answer", "text": "No. They give center-to-center numbers. Subtract the take-out of each fitting, and any weld gap, to get the cut length."}}, {"@type": "Question", "name": "What is the shrink column for?", "acceptedAnswer": {"@type": "Answer", "text": "Shrink is how much shorter the run becomes because of the offset, per unit of offset, the tangent of half the angle. Conduit benders use it to place the marks; on a 30 degree offset it is 0.268, which is why the rule of thumb says 1/4 inch per inch."}}, {"@type": "Question", "name": "Is there an app for this?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pipe Rolling Offset Calculator for Android does simple and rolling offsets for any fitting angle, free with no limits, no ads and no account, and works offline. Pro, a one-time purchase, adds cut length with ASME B16.9 take-outs."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Notchwork", "item": "https://notchwork.demetio.app/"}, {"@type": "ListItem", "position": 2, "name": "Rolling offset calculator", "item": "https://notchwork.demetio.app/rolling-offset/"}, {"@type": "ListItem", "position": 3, "name": "Pipe offset multipliers", "item": "https://notchwork.demetio.app/pipe-offset-multipliers/"}]}]}</script>
+</head><body>
+<div class="stripe"></div>
+<div class="wrap">
+<nav><a href="../">Notchwork</a> / <a href="../rolling-offset/">Rolling offset calculator</a> / Offset multipliers</nav>
+<h1>Pipe offset multipliers</h1>
+<p class="lead">Multiply the offset by the travel multiplier to get the center-to-center length of the diagonal pipe. Multiply it by the set-back multiplier to get how far along the line the offset takes. The 45 degree travel multiplier is 1.414.</p>
+
+<div class="card">
+<table class="mult">
+<thead><tr><th>Fitting angle</th><th>Travel</th><th>Set-back (run)</th><th>Shrink</th><th>Travel for 10" offset</th><th>Set-back for 10"</th></tr></thead>
+<tbody>
+<tr><td>60&deg;</td><td>1.1547</td><td>0.5774</td><td>0.5774</td><td>11.55</td><td>5.77</td></tr>
+<tr><td>45&deg;</td><td>1.4142</td><td>1.0000</td><td>0.4142</td><td>14.14</td><td>10.00</td></tr>
+<tr><td>30&deg;</td><td>2.0000</td><td>1.7321</td><td>0.2679</td><td>20.00</td><td>17.32</td></tr>
+<tr><td>22.5&deg;</td><td>2.6131</td><td>2.4142</td><td>0.1989</td><td>26.13</td><td>24.14</td></tr>
+<tr><td>11.25&deg;</td><td>5.1258</td><td>5.0273</td><td>0.0985</td><td>51.26</td><td>50.27</td></tr>
+<tr><td>10&deg;</td><td>5.7588</td><td>5.6713</td><td>0.0875</td><td>57.59</td><td>56.71</td></tr>
+<tr><td>5.625&deg;</td><td>10.2023</td><td>10.1532</td><td>0.0491</td><td>102.02</td><td>101.53</td></tr>
+</tbody></table>
+<p class="note">Travel = 1 / sin(angle). Set-back = 1 / tan(angle). Shrink = tan(angle / 2). Values computed from the formulas, rounded to 4 places.</p>
+</div>
+
+<h2>Worked examples</h2>
+<p><b>45 degree offset.</b> Offset 10". Travel 10 &times; 1.4142 = 14.14". Set-back 10 &times; 1.0000 = 10.00".</p>
+<p><b>22.5 degree offset.</b> Offset 8". Travel 8 &times; 2.6131 = 20.91". Set-back 8 &times; 2.4142 = 19.31".</p>
+<p><b>Rolling offset, 45 degree fittings.</b> Rise 16", roll 12". True offset = &radic;(16&sup2; + 12&sup2;) = 20.00". Travel 20.00 &times; 1.4142 = 28.28". Set-back 20.00". The 12-16-20 triangle is the 3-4-5 triangle scaled up, so you can check it by hand.</p>
+<p>Skip the arithmetic: the <a href="../rolling-offset/">rolling offset calculator</a> does all of this for any angle, in feet, inches and fractions or millimeters.</p>
+
+<h2>Picking an angle</h2>
+<p>45 degree fittings are the most common, because the set-back equals the offset and the travel is easy to remember. Shallower angles such as 22.5 need a longer travel and more room along the line, and give a gentler change of direction. Both fittings in an offset have to be the same angle for these multipliers to apply.</p>
+
+<div class="card">
+<h3>On the job, on Android</h3>
+<p>Pipe Rolling Offset Calculator does simple and rolling offsets for any fitting angle, free, offline, with no ads and no account. A keypad built for tape measure numbers, answers to the nearest 1/16. Pro adds cut length with ASME B16.9 take-outs.</p>
+<p><a class="btn" href="https://play.google.com/store/apps/details?id=com.notchwork.pipefit&amp;referrer=utm_source%3Dnotchwork%26utm_medium%3Dsite%26utm_campaign%3Doffset-multipliers">Get it on Google Play</a></p>
+</div>
+
+<h2>Questions</h2>
+<details><summary>What is the 45 degree offset multiplier?</summary><p>1.414. Multiply the offset by 1.414 to get the travel, the center-to-center length of the diagonal pipe. At 45 degrees the set-back, or run, equals the offset, so its multiplier is 1.000.</p></details>
+<details><summary>Where do the multipliers come from?</summary><p>Travel multiplier is 1 divided by the sine of the fitting angle. Set-back multiplier is 1 divided by the tangent. At 45 degrees the sine is 0.7071, and 1 divided by 0.7071 is 1.414, the square root of 2.</p></details>
+<details><summary>What is the 22.5 degree offset multiplier?</summary><p>2.613 for travel and 2.414 for set-back. A 22.5 degree offset needs more travel than a 45, but the bend is gentler.</p></details>
+<details><summary>How do I use a multiplier on a rolling offset?</summary><p>Turn rise and roll into one true offset first: the square root of rise squared plus roll squared. Then multiply the true offset by the travel multiplier. Rise 16 and roll 12 give a true offset of 20.00, so with 45 degree fittings the travel is 28.28.</p></details>
+<details><summary>Do the multipliers include fitting take-out?</summary><p>No. They give center-to-center numbers. Subtract the take-out of each fitting, and any weld gap, to get the cut length.</p></details>
+<details><summary>What is the shrink column for?</summary><p>Shrink is how much shorter the run becomes because of the offset, per unit of offset, the tangent of half the angle. Conduit benders use it to place the marks; on a 30 degree offset it is 0.268, which is why the rule of thumb says 1/4 inch per inch.</p></details>
+<details><summary>Is there an app for this?</summary><p>Yes. Pipe Rolling Offset Calculator for Android does simple and rolling offsets for any fitting angle, free with no limits, no ads and no account, and works offline. Pro, a one-time purchase, adds cut length with ASME B16.9 take-outs.</p></details>
+<p class="note">This is a layout aid. Check critical work against your own drawings and company standards.</p>
+<footer><p>Notchwork makes offline tools for the workshop. <a href="../">Home</a> | <a href="../rolling-offset/">Rolling offset calculator</a> | <a href="../duct-calculator/">Duct size calculator</a> | <a href="../stairs/">Stair stringer calculator</a></p></footer>
+</div>
+</body></html>

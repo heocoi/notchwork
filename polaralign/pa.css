@@ -138,3 +138,9 @@ body.ja .doc h2{font-size:22px}
 
 /* narrow phones: let the nav wrap instead of pushing the page sideways */
 @media(max-width:420px){.top{flex-wrap:wrap;gap:6px 14px;font-size:14px}.top a{white-space:nowrap}}
+
+/* questions */
+.faq details{border-top:1px solid rgba(127,140,160,.35);padding:12px 0}
+.faq details:last-of-type{border-bottom:1px solid rgba(127,140,160,.35)}
+.faq summary{cursor:pointer;font-weight:600}
+.faq details p{margin:8px 0 0}

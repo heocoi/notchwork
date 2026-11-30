@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notchwork</title>
-<meta name="description" content="Small, offline Android tools for people who work with their hands and their telescopes. Polar Align for polar scopes, a cut list optimizer for plywood.">
+<title>Notchwork: offline Android tools for telescopes, woodwork, pipe and HVAC</title>
+<meta name="description" content="Offline Android apps with no ads and no account: Polar Align for polar scopes, Cut List for plywood sheet layouts, Pipe Rolling Offset Calculator and Duct Size Calculator. Plus free web calculators.">
 <link rel="canonical" href="https://notchwork.demetio.app/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Notchwork">
-<meta property="og:title" content="Notchwork"><meta property="og:description" content="Small, offline Android tools for people who work with their hands and their telescopes.">
+<meta property="og:title" content="Notchwork: offline Android tools for telescopes, woodwork, pipe and HVAC"><meta property="og:description" content="Small, offline Android tools for people who work with their hands and their telescopes.">
 <meta property="og:url" content="https://notchwork.demetio.app/"><meta property="og:image" content="https://notchwork.demetio.app/polaralign/img/n-01-live.png">
 <meta name="theme-color" content="#f4f2ee">
 <link rel="icon" href="polaralign/img/icon.png">
 <link rel="stylesheet" href="assets/home.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Notchwork", "url": "https://notchwork.demetio.app/", "email": "notchwork@demetio.com"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://notchwork.demetio.app/#org", "name": "Notchwork", "url": "https://notchwork.demetio.app/", "email": "notchwork@demetio.com", "logo": "https://notchwork.demetio.app/polaralign/img/icon.png"}, {"@type": "WebSite", "name": "Notchwork", "url": "https://notchwork.demetio.app/", "publisher": {"@id": "https://notchwork.demetio.app/#org"}}, {"@type": "ItemList", "name": "Notchwork Android apps", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "MobileApplication", "name": "Polar Align: Polar Scope Clock", "operatingSystem": "Android", "applicationCategory": "UtilitiesApplication", "description": "Shows where Polaris, or sigma Octantis in the south, goes in your polar scope for your site and the current time. Offline, red night mode.", "url": "https://play.google.com/store/apps/details?id=com.notchwork.polaralign", "sameAs": "https://notchwork.demetio.app/polaralign/", "publisher": {"@id": "https://notchwork.demetio.app/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "MobileApplication", "name": "Cut List: Sheet Cut Optimizer", "operatingSystem": "Android", "applicationCategory": "UtilitiesApplication", "description": "Lays out plywood and sheet parts on as few sheets as possible, with labels, sizes and cut order. Inch fractions or metric, offline.", "url": "https://play.google.com/store/apps/details?id=com.notchwork.cutlist", "sameAs": "https://notchwork.demetio.app/cutlist/", "publisher": {"@id": "https://notchwork.demetio.app/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "MobileApplication", "name": "Pipe Rolling Offset Calculator", "operatingSystem": "Android", "applicationCategory": "UtilitiesApplication", "description": "Simple and rolling pipe offsets: travel, true offset, set-back and roll angle, in feet, inches and sixteenths or mm. Offline.", "url": "https://play.google.com/store/apps/details?id=com.notchwork.pipefit", "sameAs": "https://notchwork.demetio.app/rolling-offset/", "publisher": {"@id": "https://notchwork.demetio.app/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "MobileApplication", "name": "Duct Size Calculator: HVAC CFM", "operatingSystem": "Android", "applicationCategory": "UtilitiesApplication", "description": "Sizes round and rectangular ducts from CFM by friction rate or velocity, in IP or SI units. Offline.", "url": "https://play.google.com/store/apps/details?id=com.notchwork.ductcalc", "sameAs": "https://notchwork.demetio.app/duct-calculator/", "publisher": {"@id": "https://notchwork.demetio.app/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}}]}]}</script>
 </head>
 <body>
 
@@ -17,12 +17,12 @@
 <div class="bar">
 <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="#14171c"/><path d="M9 9h6.5l1.5 5 1.5-5H25v16h-5.5V17.5L17 24l-2.5-6.5V25H9z" fill="#f4f2ee"/></svg>
 <b>Notchwork</b><span class="sp"></span>
-<a href="#polar-align">Polar Align</a>&nbsp;&nbsp;<a href="#cut-list">Cut list</a>
+<a href="#polar-align">Polar Align</a>&nbsp;&nbsp;<a href="#cut-list">Cut list</a>&nbsp;&nbsp;<a class="nav-tr" href="#trades">Pipe &amp; HVAC</a>
 </div>
 <div class="hero">
 <div>
 <h1>Small, offline Android tools <span>for people who work with their hands and their telescopes.</span></h1>
-<div class="jump"><a href="#polar-align">Polar Align</a><a href="#cut-list">Cut list optimizer</a><a href="#cabinet-cut-list">Cabinet cut list</a></div>
+<div class="jump"><a href="#polar-align">Polar Align</a><a href="#cut-list">Cut list optimizer</a><a href="#cabinet-cut-list">Cabinet cut list</a><a href="#trades">Pipe offset</a><a href="#trades">Duct size</a></div>
 </div>
 <svg class="art" viewBox="0 0 520 400" role="img" aria-label="A plywood sheet laid out in labeled parts, overlapped by a polar scope reticle">
 <defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f7f2e4"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9b09a" stroke-width="1"/></pattern></defs>
@@ -97,8 +97,28 @@
 </div>
 </div></section>
 
+<section class="tr" id="trades"><div class="wrap">
+<h2>For pipefitters and HVAC installers.</h2>
+<p class="sub">Two calculators for the job site. Offline, no ads, no account, and the core math is free.</p>
+<div class="cards">
+<div class="card" id="pipe-offset">
+<div class="app"><img src="assets/icons/pipefit.png" alt="" width="52" height="52"><span>Pipe Rolling Offset Calculator</span></div>
+<h3>Rise and roll in. Travel out.</h3>
+<p>Simple and rolling offsets for 11.25, 22.5, 30, 45, 60 degree or any fitting angle: travel, true offset, set-back and roll angle. A keypad for tape measure numbers, answers to the nearest 1/16 or in mm. Pro adds cut length with ASME B16.9 take-outs.</p>
+<div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.notchwork.pipefit&amp;referrer=utm_source%3Dnotchwork%26utm_medium%3Dsite%26utm_campaign%3Dhome-pipefit">Get it on Google Play</a><a class="ghost" href="rolling-offset/">Free web calculator</a></div>
+<p class="more"><a href="pipe-offset-multipliers/">Offset multiplier chart</a></p>
+</div>
+<div class="card" id="duct-size">
+<div class="app"><img src="assets/icons/ductcalc.png" alt="" width="52" height="52"><span>Duct Size Calculator: HVAC CFM</span></div>
+<h3>CFM in. Round and rectangular out.</h3>
+<p>Size a duct from CFM by friction rate or velocity, get the next stock round size and a rectangular size for the height you have room for. CFM and inches or L/s and millimeters. Pro adds flat oval, flex duct and duct board.</p>
+<div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.notchwork.ductcalc&amp;referrer=utm_source%3Dnotchwork%26utm_medium%3Dsite%26utm_campaign%3Dhome-ductcalc">Get it on Google Play</a><a class="ghost" href="duct-calculator/">Free web calculator</a></div>
+</div>
+</div>
+</div></section>
+
 <footer class="foot"><div class="wrap row">
 <div><b>Notchwork</b><p>Offline tools for the workshop and the telescope.</p></div>
-<div><p>Free web tools: <a href="stairs/">Stair stringer calculator</a> | <a href="rolling-offset/">Rolling offset calculator</a> | <a href="duct-calculator/">Duct size calculator</a> | <a href="cabinet-cut-list/">Cabinet cut list calculator</a></p><p>Contact <a href="mailto:notchwork@demetio.com">notchwork@demetio.com</a></p></div>
+<div><p>Free web tools: <a href="polaralign/clock/">Polar scope clock</a> | <a href="cutlist/">Cut list optimizer</a> | <a href="stairs/">Stair stringer calculator</a> | <a href="rolling-offset/">Rolling offset calculator</a> | <a href="pipe-offset-multipliers/">Pipe offset multipliers</a> | <a href="duct-calculator/">Duct size calculator</a> | <a href="cabinet-cut-list/">Cabinet cut list calculator</a></p><p>Contact <a href="mailto:notchwork@demetio.com">notchwork@demetio.com</a></p></div>
 </div></footer>
 </body></html>

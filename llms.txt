@@ -1,0 +1,29 @@
+# Notchwork
+
+> Notchwork makes small, offline Android apps for amateur astronomers, woodworkers, pipefitters and HVAC installers. Every app works offline, has no ads and no account, and sells Pro as a one-time purchase (no subscription). Each app has a free web tool on this site that runs in the browser and uploads nothing.
+
+## Android apps (Google Play)
+
+- [Polar Align: Polar Scope Clock](https://play.google.com/store/apps/details?id=com.notchwork.polaralign): shows where Polaris, or sigma Octantis in the southern hemisphere, goes in your polar scope for your site and the current time. Free: generic clock-face reticle, both hemispheres, through-the-scope or naked-eye view, red night mode. Pro: Sky-Watcher, iOptron, Orion, Celestron, Explore Scientific EXOS-2, Vixen PF-L and Astro-Physics RAPAS plates, 24-hour dial, time planner, saved sites. Checked against astropy on 260 cases (2026 to 2035, both hemispheres), largest hour angle difference under 0.1 arcminute. Page: https://notchwork.demetio.app/polaralign/
+- [Cut List: Sheet Cut Optimizer](https://play.google.com/store/apps/details?id=com.notchwork.cutlist): lays out plywood and sheet parts on as few sheets as possible with labels, sizes and cut order (guillotine cuts, as on a table saw or panel saw). Inch fractions or metric, saw kerf, edge trim, grain lock. Free: up to 20 part rows and one sheet size. Pro: unlimited parts, several sheet sizes, saved projects, PDF export. Page: https://notchwork.demetio.app/cutlist/
+- [Pipe Rolling Offset Calculator](https://play.google.com/store/apps/details?id=com.notchwork.pipefit): simple and rolling pipe offsets (travel, true offset, set-back, roll angle) for any fitting angle, feet, inches and sixteenths or mm. Free with no limits. Pro: cut length with ASME B16.9 take-outs for LR 90, LR 45 and SR 90 elbows, NPS 1/2 to 12. Page: https://notchwork.demetio.app/rolling-offset/
+- [Duct Size Calculator: HVAC CFM](https://play.google.com/store/apps/details?id=com.notchwork.ductcalc): sizes round and rectangular ducts from CFM by friction rate or velocity, next stock round size, IP and SI units. Pro: flat oval, flex duct and duct board roughness, rectangular table for every common height. Page: https://notchwork.demetio.app/duct-calculator/
+
+## Free web tools
+
+- [Polar scope clock](https://notchwork.demetio.app/polaralign/clock/): where Polaris sits on your polar scope dial right now, from latitude and longitude.
+- [Cut list optimizer](https://notchwork.demetio.app/cutlist/): free sheet layout in the browser, up to 20 part rows. Also in Japanese, Spanish and Portuguese.
+- [Cabinet cut list calculator](https://notchwork.demetio.app/cabinet-cut-list/): frameless cabinet box parts from width, height and depth.
+- [Stair stringer calculator](https://notchwork.demetio.app/stairs/): risers, treads, first-step cut and a pass or fail against the 2021 IRC.
+- [Rolling offset calculator](https://notchwork.demetio.app/rolling-offset/): travel, true offset, set-back and roll angle.
+- [Duct size calculator](https://notchwork.demetio.app/duct-calculator/): round duct diameter and rectangular equivalents from CFM.
+
+## Guides
+
+- [How to read a polar scope reticle](https://notchwork.demetio.app/polaralign/reticle-guide/): how the clock position works, with Celestron, Orion, Sky-Watcher, Vixen and Astro-Physics reticles.
+- [How to make a cut list for plywood](https://notchwork.demetio.app/cutlist/guide/): worked kitchen cabinet examples in inch fractions.
+- [Pipe offset multipliers](https://notchwork.demetio.app/pipe-offset-multipliers/): travel, set-back and shrink multipliers for 60, 45, 30, 22.5, 11.25, 10 and 5.625 degree fittings (45 degrees: travel 1.414).
+
+## Contact
+
+notchwork@demetio.com

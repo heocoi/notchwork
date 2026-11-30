@@ -82,3 +82,25 @@ a{text-underline-offset:3px}
   .bar .hide-s{display:none}
 }
 .cl.cab .shot .sheet{width:min(100%,520px)}
+
+/* Trades band: tape-measure yellow, same as the calculator pages */
+.tr{background:#fbfaf6;color:#1c1b19;border-top:10px solid transparent;border-image:repeating-linear-gradient(90deg,#f2b705 0 28px,#1c1b19 28px 31px,#f2b705 31px 59px) 10;padding:96px 0}
+.tr h2{font-size:clamp(34px,4.6vw,58px);line-height:1.07;letter-spacing:-.025em;margin:0 0 14px;font-weight:700}
+.tr .sub{color:#5d5a52;font-size:18px;margin:0 0 40px;max-width:34em}
+.tr .cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tr .card{background:#fff;border:1px solid #d9d4c6;border-radius:16px;padding:30px}
+.tr .app{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.tr .app img{width:52px;height:52px;border-radius:13px}
+.tr .app span{font-weight:600;color:#5d5a52}
+.tr h3{font-size:26px;line-height:1.15;letter-spacing:-.015em;margin:0 0 12px}
+.tr p{color:#4c4842;margin:0 0 14px}
+.tr .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
+.tr .btn{display:inline-block;padding:13px 22px;border-radius:12px;background:#1c1b19;color:#fff;font-weight:600;text-decoration:none}
+.tr .btn:hover{background:#000}
+.tr .ghost{display:inline-block;padding:12px 18px;border:1px solid #1c1b19;border-radius:12px;font-weight:600;color:#1c1b19;text-decoration:none}
+.tr .more{margin:16px 0 0;font-size:15px}
+.tr .more a{color:#0d5c8a}
+@media (max-width:860px){.tr{padding:64px 0}.tr .cards{grid-template-columns:1fr}}
+
+.bar a{white-space:nowrap}
+@media (max-width:520px){.bar a.nav-tr{display:none}}
