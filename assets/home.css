@@ -100,6 +100,7 @@ a{text-underline-offset:3px}
 .tr .ghost{display:inline-block;padding:12px 18px;border:1px solid #1c1b19;border-radius:12px;font-weight:600;color:#1c1b19;text-decoration:none}
 .tr .more{margin:16px 0 0;font-size:15px}
 .tr .more a{color:#0d5c8a}
+.tr.plain{border-top:1px solid #d9d4c6;border-image:none}
 @media (max-width:860px){.tr{padding:64px 0}.tr .cards{grid-template-columns:1fr}}
 
 .bar a{white-space:nowrap}
