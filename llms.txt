@@ -1,6 +1,6 @@
 # Notchwork
 
-> Notchwork makes small, offline Android apps for amateur astronomers, woodworkers, pipefitters, HVAC installers and soap makers, plus a launcher that pauses distracting apps. Every app works offline, has no ads and no account, and sells Pro as a one-time purchase (no subscription). Polar Align, Cut List, Pipe Rolling Offset and Duct Size each have a free web tool on this site that runs in the browser and uploads nothing.
+> Notchwork makes small, offline Android apps for amateur astronomers, woodworkers, pipefitters, HVAC installers and soap makers, plus a launcher that pauses distracting apps and a moon phase watch face for Wear OS. Every app works offline, has no ads and no account, and has no subscription: Pro is a one-time purchase, and the Moonface watch face is paid once up front. Polar Align, Cut List, Pipe Rolling Offset and Duct Size each have a free web tool on this site that runs in the browser and uploads nothing.
 
 ## Android apps (Google Play)
 
@@ -10,6 +10,7 @@
 - [Duct Size Calculator: HVAC CFM](https://play.google.com/store/apps/details?id=com.notchwork.ductcalc): sizes round and rectangular ducts from CFM by friction rate or velocity, next stock round size, IP and SI units. Pro: flat oval, flex duct and duct board roughness, rectangular table for every common height. Page: https://notchwork.demetio.app/duct-calculator/
 - [Soap Calculator: Lye & Recipes](https://play.google.com/store/apps/details?id=com.notchwork.lyecalc): lye and water for cold process soap (NaOH), liquid soap (KOH) or both, from oils by weight, or by percent of a batch weight or mold size. 66 oils, butters and waxes. Free: the full calculation and up to 3 saved recipes. Pro: unlimited recipes, a mold library, sharing a recipe as text.
 - [Halfbeat: App Blocker & Pause](https://play.google.com/store/apps/details?id=com.notchwork.halfbeat): minimalist launcher that shows a three-beat pause before the apps you choose, then opens them for 5, 15 or 30 minutes. It does not lock you out. Uses Android's Accessibility service to see which app is opening. Free: a pause before three apps. Pro: more apps, strict hours (each opening lasts for that visit only), the pause comes back when the minutes end.
+- [Moonface Real Moon Watch Face](https://play.google.com/store/apps/details?id=com.notchwork.moonface): moon phase watch face for round watches on Wear OS 4 or newer. The moon is rendered from NASA lunar mapping data, 116 frames over one lunar cycle, drawn as seen from the Northern Hemisphere, with the phase name and a digital clock. Paid app, no permissions, works offline.
 
 ## Free web tools
 

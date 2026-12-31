@@ -101,6 +101,7 @@ a{text-underline-offset:3px}
 .tr .more{margin:16px 0 0;font-size:15px}
 .tr .more a{color:#0d5c8a}
 .tr.plain{border-top:1px solid #d9d4c6;border-image:none}
+#moonface{grid-column:1/-1}
 @media (max-width:860px){.tr{padding:64px 0}.tr .cards{grid-template-columns:1fr}}
 
 .bar a{white-space:nowrap}
