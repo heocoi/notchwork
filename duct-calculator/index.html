@@ -164,13 +164,15 @@ footer{font-size:14px;color:var(--mute);margin-top:34px}
 <footer><p>Notchwork makes offline tools for the workshop. <a href="../">Home</a> | <a href="../rolling-offset/">Rolling offset calculator</a> | <a href="../stairs/">Stair stringer calculator</a> | <a href="../cutlist/">Cut list optimizer</a></p></footer>
 </div>
 
-<script src="duct-calculator.js"></script>
+<script src="duct-calculator.js?v=2"></script>
 <script>
 (function(){
 var C=window.DuctCalc,$=function(i){return document.getElementById(i)};
 function si(){return $('units').value==='si'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function num(id){var el=$(id),s=el.value.trim().replace(',','.');el.classList.remove('bad');var e=el.parentNode.querySelector('.err');if(e)e.remove();
+// Thousands make sense for airflow and fpm, not for friction rates or m/s.
+function plain(id,isSi,isVel){return C.plainNumber($(id).value,id==='q'||(isVel&&!isSi))}
+function num(id){var el=$(id),s=plain(id,si(),$('mode').value==='velocity');el.classList.remove('bad');var e=el.parentNode.querySelector('.err');if(e)e.remove();
  if(!s||!/^[+]?(\d+\.?\d*|\.\d+)$/.test(s)||!(parseFloat(s)>0)){el.classList.add('bad');var p=document.createElement('p');p.className='err';p.textContent=s?'Enter a number greater than zero':'Enter a number';el.parentNode.appendChild(p);return NaN}
  return parseFloat(s)}
 function dia(x){return si()?Math.round(x*25.4)+' mm':(Math.round(x*100)/100)+'"'}
@@ -203,7 +205,7 @@ $('mode').addEventListener('change',function(){ // reset the value to a sensible
 // Convert typed values when the unit changes, so 1000 CFM does not silently become 1000 L/s.
 var lastSi=si();
 $('units').addEventListener('change',function(){var now=si();if(now!==lastSi){
- var q=parseFloat($('q').value.replace(',','.')),v=parseFloat($('v').value.replace(',','.')),vm=$('mode').value==='velocity';
+ var vm=$('mode').value==='velocity',q=parseFloat(plain('q',lastSi,vm)),v=parseFloat(plain('v',lastSi,vm));
  if(q>0)$('q').value=now?+C.cfmToLs(q).toFixed(1):+C.lsToCfm(q).toFixed(0);
  if(v>0){if(vm)$('v').value=now?+C.fpmToMs(v).toFixed(2):+C.msToFpm(v).toFixed(0);else $('v').value=now?+C.frToPaM(v).toFixed(3):+C.paMToFr(v).toFixed(3)}}
  lastSi=now;render()});

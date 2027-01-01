@@ -96,7 +96,14 @@
              standard: std, stdVelocity: velocity(std, cfm), stdFriction: friction(std, cfm) };
   }
 
-  var api = { friction: friction, velocity: velocity, diameterByFriction: diameterByFriction,
+  // Typed number as plain digits. With groups, "1,200" is 1200; otherwise a comma is a decimal mark.
+  function plainNumber(text, groups) {
+    var s = String(text).trim();
+    if (groups && /^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(s)) return s.replace(/,/g, '');
+    return s.replace(',', '.');
+  }
+
+  var api = { plainNumber: plainNumber, friction: friction, velocity: velocity, diameterByFriction: diameterByFriction,
     diameterByVelocity: diameterByVelocity, equivDiameter: equivDiameter, widthForEquivalent: widthForEquivalent,
     standardRound: standardRound, rectTable: rectTable, ashraeSimplified: ashraeSimplified, size: size,
     cfmToLs: function (c) { return c / CFM_PER_LS; }, lsToCfm: function (l) { return l * CFM_PER_LS; },

@@ -52,6 +52,13 @@
   function gradeDrop(runInches, slopeInchesPerFoot) { return runInches / 12 * slopeInchesPerFoot; }
   function slopePercent(inchesPerFoot) { return inchesPerFoot / 12 * 100; }
 
+  // Thousands separators out of a typed length: "1,200" is 1200, not 1.2. In mm "1.200" is 1200 too.
+  function ungroup(text, isMm) {
+    var s = String(text).trim();
+    if (/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?("|\s*mm)?$/i.test(s)) return s.replace(/,/g, '');
+    return isMm ? s.replace(/^([1-9])\.(\d{3})(\s*mm)?$/i, '$1$2$3') : s;
+  }
+
   var FRAC = /^(?:(\d+)[\s-]+)?(\d+)\s*\/\s*(\d+)$/;
   // Non-negative inches: "12.5", "12,5", "3 1/2", "3-1/2", "1/2"
   function parseInches(text) {
@@ -108,7 +115,7 @@
   function formatMm(inches, decimals) { return inchesToMm(inches).toFixed(decimals === undefined ? 1 : decimals); }
 
   var api = { simple: simple, rolling: rolling, rollingFromRun: rollingFromRun, parallelCutback: parallelCutback,
-    gradeDrop: gradeDrop, slopePercent: slopePercent, parseInches: parseInches, parseFeetInches: parseFeetInches,
+    gradeDrop: gradeDrop, slopePercent: slopePercent, ungroup: ungroup, parseInches: parseInches, parseFeetInches: parseFeetInches,
     mmToInches: mmToInches, inchesToMm: inchesToMm, formatInches: formatInches, formatFeetInches: formatFeetInches,
     formatMm: formatMm, toRad: toRad, toDeg: toDeg };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RollingOffset = api;

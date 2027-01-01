@@ -541,6 +541,15 @@ function unitDefaultSwap(field, s, from, to) {
   const v = parseLength(s);
   return v !== null && Math.abs(v - d[from]) < 1e-9 ? d[to] : null;
 }
+// Part and sheet sizes only, never kerf or trim. "1,220" typed as thousands is 1220, not 1.22.
+// commaGroups: the page language writes thousands with a comma (en, ja). In mm, "1.220" or "1,220" is 1220 in every
+// language: no sheet part is between 1 and 10 mm with three decimals.
+function sizeLength(text, unit, commaGroups) {
+  const s = String(text).trim();
+  if (commaGroups && /^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(s)) return parseLength(s.replace(/,/g, ''));
+  if (unit === 'mm' && /^[1-9][.,]\d{3}$/.test(s)) return parseLength(s.replace(/[.,]/, ''));
+  return parseLength(s);
+}
 // ==UNITS-END==
 
 // ---------------------------------------------------------------- page ----
@@ -552,6 +561,8 @@ function unitDefaultSwap(field, s, from, to) {
   const BUDGET_MS = 8000;           // the app's search budget
   const KEY = 'notchwork.cutlist.v1';
   const $ = id => document.getElementById(id);
+  const COMMA_GROUPS = /^(en|ja)/.test(document.documentElement.lang);
+  const size = s => sizeLength(s, state.unit, COMMA_GROUPS);
   const PALETTE = ['#CFE3D6', '#C9DCE8', '#EBCFC8', '#DDE6C6', '#E8DEC3', '#CFD6DC', '#BFE2E0', '#E4EBB8', '#DAD6CC'];
 
   let nextId = 1;
@@ -592,10 +603,10 @@ function unitDefaultSwap(field, s, from, to) {
     if (target === state.unit && frac === state.fractions) return;
     const k = target === state.unit ? 1 : (target === 'in' ? 1 / 25.4 : 25.4);
     const out = x => (frac && Math.abs(x * 32 - roundHalfEven(x * 32)) < 1e-6) ? fractionLength(x) : formatLength(x, target === 'mm' ? 2 : 3);
-    const c = s => { const v = parseLength(s); return v === null ? s : out(v * k); };
-    const f = (field, s) => { const d = target === state.unit ? null : unitDefaultSwap(field, s, state.unit, target); return d === null ? c(s) : out(d); };
+    const c = (s, read = parseLength) => { const v = read(s); return v === null ? s : out(v * k); };
+    const f = (field, s) => { const d = target === state.unit ? null : unitDefaultSwap(field, s, state.unit, target); return d === null ? c(s, field === 'kerf' ? parseLength : size) : out(d); };
     state.kerf = f('kerf', state.kerf); state.trim = c(state.trim); state.sw = f('sw', state.sw); state.sh = f('sh', state.sh);
-    state.parts.forEach(p => { p.w = c(p.w); p.h = c(p.h); });
+    state.parts.forEach(p => { p.w = c(p.w, size); p.h = c(p.h, size); });
     state.unit = target; state.fractions = frac;
   }
 
@@ -611,7 +622,7 @@ function unitDefaultSwap(field, s, from, to) {
     if (kerf === null) fail('Kerf is not a number.', 'kerf');
     if (trim === null) fail('Edge trim is not a number.', 'trim');
     const stock = [];
-    const sw = parseLength(state.sw), sh = parseLength(state.sh), sq = intOrNull(state.sq);
+    const sw = size(state.sw), sh = size(state.sh), sq = intOrNull(state.sq);
     if (sw === null || sh === null || sw <= 0 || sh <= 0) { fail('Enter the sheet width and height.', 'sw'); bad.add('sh'); }
     else if (sq === null || sq < 1) fail('Sheets available must be 1 or more.', 'sq');
     else stock.push({ width: sw, height: sh, qty: sq });
@@ -619,7 +630,7 @@ function unitDefaultSwap(field, s, from, to) {
     let any = false;
     state.parts.forEach((r, i) => {
       if (isBlankPart(r)) { parts.push({ width: 0, height: 0, qty: 0 }); return; }
-      const w = parseLength(r.w), h = parseLength(r.h), q = intOrNull(r.qty);
+      const w = size(r.w), h = size(r.h), q = intOrNull(r.qty);
       if (w === null || h === null || w <= 0 || h <= 0) { fail('Part ' + (i + 1) + ': enter width and height.', 'p' + r.id); parts.push({ width: 0, height: 0, qty: 0 }); }
       else if (q === null || q < 1) { fail('Part ' + (i + 1) + ': quantity must be 1 or more.', 'p' + r.id); parts.push({ width: 0, height: 0, qty: 0 }); }
       else { any = true; parts.push({ width: w, height: h, qty: q, label: r.label.trim(), allowRotate: r.rot }); }

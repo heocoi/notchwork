@@ -62,6 +62,12 @@ t('Solver.roundTripFeetInches', () => {
   [0.0625, 11.9375, 12, 59.5, 143.8125].forEach((v) => near(v, nn(O.parseFeetInches(O.formatFeetInches(v))), 1e-9, 'rt ' + v));
 });
 
+t('ungroup thousands', () => {
+  [['1,200', false, 1200], ['1,200"', false, 1200], ['12,5', false, 12.5], ['0,125', false, 0.125], ['1.125', false, 1.125], ['3 1/2', false, 3.5],
+   ['1,200', true, 1200], ['1.200', true, 1200], ['1.200 mm', true, 1200], ['12.5', true, 12.5], ['304.800', true, 304.8]]
+    .forEach(([a, mm, w]) => near(w, nn(O.parseInches(O.ungroup(a, mm).replace(/("|\s*mm)$/, ''))), 1e-9, a));
+});
+
 let passed = 0;
 cases.forEach(([name, fn]) => { try { fn(); passed++; console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + ': ' + e.message); } });
 console.log(passed + '/' + cases.length + ' cases pass, ' + checks + ' assertions');

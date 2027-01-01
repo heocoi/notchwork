@@ -47,6 +47,11 @@ t('rect table is conservative and consistent', () => {
   rows.forEach(r => { ok(r.de >= d - 1e-9, 'rect smaller than round ' + r.h + 'x' + r.w); ok(r.w >= r.h, 'w<h'); ok(r.friction <= 0.1 + 1e-9, 'friction ' + r.friction); });
   const r8 = rows.find(r => r.h === 8); ok(r8 && r8.w >= 20 && r8.w <= 24, '8 high width ' + (r8 && r8.w));
 });
+t('thousands separators', () => {
+  [['1,200', true, '1200'], ['12,500', true, '12500'], ['1,200.5', true, '1200.5'], ['1200', true, '1200'], ['12,5', true, '12.5'],
+   ['0,100', true, '0.100'], ['1,200', false, '1.200'], ['4,5', false, '4.5'], ['1.200', true, '1.200']]
+    .forEach(([a, g, w]) => ok(D.plainNumber(a, g) === w));
+});
 t('invalid input', () => {
   ok(D.size(0, 'friction', 0.1, false) === null); ok(D.size(1000, 'friction', -1, false) === null);
   ok(D.size(1000, 'velocity', 0, false) === null); ok(D.diameterByFriction(1e12, 0.1) === null);

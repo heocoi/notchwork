@@ -132,12 +132,12 @@ footer{font-size:14px;color:var(--mute);margin-top:34px}
 <footer><p>Notchwork makes offline tools for the workshop. <a href="../">Home</a> | <a href="../duct-calculator/">Duct size calculator</a> | <a href="../stairs/">Stair stringer calculator</a> | <a href="../cutlist/">Cut list optimizer</a></p></footer>
 </div>
 
-<script src="rolling-offset.js"></script>
+<script src="rolling-offset.js?v=2"></script>
 <script>
 (function(){
 var R=window.RollingOffset,$=function(i){return document.getElementById(i)};
 function mm(){return $('units').value==='mm'}
-function parseLen(s){s=s.trim();if(!s)return null;if(mm()){var v=R.parseInches(s.replace(/\s*mm$/i,''));return v===null?null:R.mmToInches(v)}return R.parseFeetInches(s)}
+function parseLen(s){s=R.ungroup(s,mm());if(!s)return null;if(mm()){var v=R.parseInches(s.replace(/\s*mm$/i,''));return v===null?null:R.mmToInches(v)}return R.parseFeetInches(s)}
 function fmt(x){return mm()?R.formatMm(x,1)+' mm':R.formatFeetInches(x)+'<span class="dec"> ('+x.toFixed(3)+'")</span>'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function field(id){var el=$(id),s=el.value.trim();el.classList.remove('bad');var e=el.parentNode.querySelector('.err');if(e)e.remove();
@@ -145,7 +145,7 @@ function field(id){var el=$(id),s=el.value.trim();el.classList.remove('bad');var
  if(v===null){el.classList.add('bad');var p=document.createElement('p');p.className='err';p.textContent='Could not read "'+s+'"';el.parentNode.appendChild(p);return NaN}
  return v}
 function angle(selId,custId,boxId){var sel=$(selId).value;$(boxId).hidden=sel!=='custom';if(sel!=='custom')return parseFloat(sel);
- var el=$(custId);el.classList.remove('bad');var v=parseFloat(el.value);if(!(v>0&&v<90)){el.classList.add('bad');return NaN}return v}
+ var el=$(custId);el.classList.remove('bad');var v=parseFloat(el.value.replace(',','.'));if(!(v>0&&v<90)){el.classList.add('bad');return NaN}return v}
 function a1(x){return x.toFixed(2).replace(/\.?0+$/,'')}
 function big(items){return '<div class="big">'+items.map(function(i){return '<div'+(i[2]?' class="hot"':'')+'><b>'+i[0]+'</b><span>'+i[1]+'</span></div>'}).join('')+'</div>'}
 function tri(rise,roll,T,ang){ // right triangle: rise vertical, roll horizontal, true offset hypotenuse
@@ -194,7 +194,7 @@ function render(){
 ['fit','sfit'].forEach(function(i){$(i).addEventListener('change',render)});
 // Convert typed lengths when the unit changes, so 16" does not silently become 16 mm.
 var lastMm=mm();
-$('units').addEventListener('change',function(){var nowMm=mm();if(nowMm!==lastMm){['rise','roll','set'].forEach(function(id){var el=$(id),s=el.value.trim();if(!s)return;
+$('units').addEventListener('change',function(){var nowMm=mm();if(nowMm!==lastMm){['rise','roll','set'].forEach(function(id){var el=$(id),s=R.ungroup(el.value,lastMm);if(!s)return;
  var v=lastMm?R.parseInches(s.replace(/\s*mm$/i,'')):R.parseFeetInches(s);if(v===null)return;if(lastMm)v=R.mmToInches(v);
  el.value=nowMm?R.formatMm(v,1):R.formatFeetInches(v)})}lastMm=nowMm;render()});
 $('print').addEventListener('click',function(){window.print()});
